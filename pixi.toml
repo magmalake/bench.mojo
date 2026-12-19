@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
-channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "bench.mojo"
 version = "0.5.0"
 description = "A small self-hosted benchmark harness for Mojo — discovery, calibration, repetitions, JSON."
@@ -31,21 +31,21 @@ path = "src/bench"
 name = "bench"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 
 # One toolchain: the tin, its tests and every consumer use the same Mojo
-# nightly. A precompiled Mojo package (.mojoc) loads only in the compiler
+# release. A precompiled Mojo package (.mojoc) loads only in the compiler
 # version that built it, so the pin is exact here and in [package] above, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0.dev2026120205"
+mojo-compiler = "==1.3.0"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "1eb32b9d4ccf9c730007197a970353c0d3661c70" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "2028ef015fef8443c0ff4e23552b5eb4cb52eab1" }

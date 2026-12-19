@@ -454,15 +454,15 @@ Mojo compiler. Precompiled file 'bench.mojoc' version 1.0.0 is older than
 compiler version 1.1.0.dev2026090105.
 ```
 
-magmalake tins all build with one pinned Mojo nightly,
-`mojo-compiler ==1.3.0.dev2026120205`, and a workspace that consumes this tin
+magmalake tins all build with one pinned Mojo release,
+`mojo-compiler ==1.3.0`, and a workspace that consumes this tin
 as a package needs that same pin. Vendoring the source
 (`-I ../bench.mojo/src`) works with any compiler the source compiles on.
 
 ## Test
 
 ```sh
-pixi run test         # Mojo 1.3.0.dev2026120205
+pixi run test         # Mojo 1.3.0
 pixi run check-cli    # drives every flag against a built binary
 pixi run example      # the worked example in tests/
 ```
