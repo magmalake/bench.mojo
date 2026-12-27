@@ -121,7 +121,7 @@ The resulting binary is its own CLI:
 """
 
 from std.benchmark.compiler import keep
-from std.ffi import external_call
+import libc
 from std.math import sqrt
 from std.reflection import get_function_name
 from std.sys import (
@@ -170,21 +170,13 @@ struct Metric(Copyable, Movable):
 # ── the machine ─────────────────────────────────────────────────────────────
 
 
-def _cstr(s: StringSpan) -> List[UInt8]:
-    var out = List[UInt8]()
-    for b in String(s).as_bytes():
-        out.append(b)
-    out.append(0)
-    return out^
-
-
 def _sysctl_str(name: StringSpan) -> String:
     """macOS only. Empty string on any failure -- unknown beats invented."""
-    var key = _cstr(name)
+    var key = String(name)
     var size = List[UInt64](length=1, fill=UInt64(512))
     var buf = List[UInt8](length=512, fill=UInt8(0))
-    var rc = external_call["sysctlbyname", Int32](
-        key.unsafe_ptr(), buf.unsafe_ptr(), size.unsafe_ptr(), Int(0), Int(0)
+    var rc = libc.sysctlbyname(
+        key.as_c_string_span(), buf.unsafe_ptr(), size.unsafe_ptr()
     )
     if rc != 0:
         return String("")
@@ -197,11 +189,11 @@ def _sysctl_str(name: StringSpan) -> String:
 
 
 def _sysctl_u64(name: StringSpan) -> Int:
-    var key = _cstr(name)
+    var key = String(name)
     var size = List[UInt64](length=1, fill=UInt64(8))
     var val = List[UInt64](length=1, fill=UInt64(0))
-    var rc = external_call["sysctlbyname", Int32](
-        key.unsafe_ptr(), val.unsafe_ptr(), size.unsafe_ptr(), Int(0), Int(0)
+    var rc = libc.sysctlbyname(
+        key.as_c_string_span(), val.unsafe_ptr(), size.unsafe_ptr()
     )
     return Int(val[0]) if rc == 0 else 0
 
@@ -961,15 +953,11 @@ def _load_average() -> Float64:
     comptime if CompilationTarget.is_macos():
         # struct loadavg { fixpt_t ldavg[3]; long fscale; } -- three scaled
         # averages and the scale they are in, 2048 in practice.
-        var key = _cstr("vm.loadavg")
+        var key = String("vm.loadavg")
         var size = List[UInt64](length=1, fill=UInt64(32))
         var buf = List[UInt32](length=8, fill=UInt32(0))
-        var rc = external_call["sysctlbyname", Int32](
-            key.unsafe_ptr(),
-            buf.unsafe_ptr(),
-            size.unsafe_ptr(),
-            Int(0),
-            Int(0),
+        var rc = libc.sysctlbyname(
+            key.as_c_string_span(), buf.unsafe_ptr(), size.unsafe_ptr()
         )
         if rc != 0 or Int(size[0]) < 20 or buf[4] == 0:
             return -1.0

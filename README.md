@@ -428,7 +428,7 @@ Repositories in this org get all of it from one caller workflow — see
 pixi shelf add bench-mojo     # pixi mode (git source dependency)
 ```
 
-Or as a plain source dependency: `-I ../bench.mojo/src`, no FFI, no link
+Or as a plain source dependency: `-I ../bench.mojo/src -I ../libc.mojo/src`, no FFI, no link
 flags.
 
 Benchmarks are usually a separate environment, so the tin does not weigh down
@@ -457,7 +457,7 @@ compiler version 1.1.0.dev2026090105.
 magmalake tins all build with one pinned Mojo release,
 `mojo-compiler ==1.3.0`, and a workspace that consumes this tin
 as a package needs that same pin. Vendoring the source
-(`-I ../bench.mojo/src`) works with any compiler the source compiles on.
+(`-I ../bench.mojo/src -I ../libc.mojo/src`) works with any compiler the source compiles on.
 
 ## Test
 
